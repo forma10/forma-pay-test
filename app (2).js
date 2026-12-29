@@ -2547,7 +2547,7 @@ async function login(u,p){
 window.formaExpired=function(){try{if(AUTH&&AUTH.user)expired(AUTH.user)}catch(e){}};
 
 /* شاشات الدخول */
-function gate(msg){try{document.body.classList.add('preapp')}catch(e){}const _sp=$('#sp');if(_sp){_sp.style.display='none';_sp.classList.add('out')}G(`<div class=card><div style="text-align:center"><img loading="lazy" decoding="async" src="img/splash-logo.png" style="width:96px;height:auto" alt="FORMA"></div><h2 style="text-align:center">تسجيل الدخول</h2><label>اسم المستخدم</label><input id=gu dir=ltr autocapitalize=off autocomplete=username><label>الباسورد</label><input id=gp dir=ltr type=password autocomplete=current-password onkeydown="if(event.key=='Enter')doLogin()"><button class=btn id=glb onclick=doLogin()>دخول للموقع</button><p class=lgmsg id=gm>${msg||''}</p><p class=note style="text-align:center;margin:6px 0">كود جهازك (ابعته للمطور مع طلب الاشتراك):<br><b dir=ltr style="user-select:all;font-size:16px">${DIDF}</b> <button class=chip onclick="cp(DIDF)">📋 نسخ</button></p><button class="btn s" onclick=payStart()>💳 اشترك الآن</button><a class="btn s" id=glc href="https://t.me/Forma0bot" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;margin-top:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:0 0 auto"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>تواصل مع المطور</span></a><button class="btn s" onclick=devLogin()>🛠️ المطور</button></div>`)}
+function gate(msg){try{document.body.classList.add('preapp')}catch(e){}const _sp=$('#sp');if(_sp){_sp.style.display='none';_sp.classList.add('out')}G(`<div class=card><div style="text-align:center"><img loading="lazy" decoding="async" src="img/splash-logo.png" style="width:96px;height:auto" alt="FORMA"></div><h2 style="text-align:center">تسجيل الدخول</h2><label>اسم المستخدم</label><input id=gu dir=ltr autocapitalize=off autocomplete=username><label>الباسورد</label><input id=gp dir=ltr type=password autocomplete=current-password onkeydown="if(event.key=='Enter')doLogin()"><button class=btn id=glb onclick=doLogin()>دخول للموقع</button><p class=lgmsg id=gm>${msg||''}</p><p class=note style="text-align:center;margin:6px 0">كود جهازك (ابعته للمطور مع طلب الاشتراك):<br><b dir=ltr style="user-select:all;font-size:16px">${DIDF}</b> <button class=chip onclick="cp(DIDF)">📋 نسخ</button></p><button class="btn s" onclick=showPlans()>💳 اشترك الآن</button><a class="btn s" id=glc href="https://t.me/Forma0bot" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;margin-top:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:0 0 auto"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>تواصل مع المطور</span></a><button class="btn s" onclick=devLogin()>🛠️ المطور</button></div>`)}
 /* سؤال النسخة القديمة بعد الدخول */
 function needRestore(){try{return !localStorage.getItem('forma')&&!localStorage.getItem('forma_import_skip')}catch(e){return false}}
 function openRestore(){try{if(window.bkImport)window.bkImport({firstRun:true})}catch(e){}}
@@ -2611,7 +2611,7 @@ async function showPlans(){
   const m=PLANS_META[i]||{b:'',n1:'',n2:'',ico:'star',m:1};
   let n1=m.n1,n2=m.n2;
   if(!n1&&!n2){const sv=Math.round(base*m.m-plNum(p.pr));if(sv>0){n1='وفر '+sv+' جنيه';n2=n1}}
-  return `<button class="plan-card${i==1?' mid':''}" data-id="${ea(p.id)}" onclick="pick(this.dataset.id)">`+
+  return `<button class="plan-card${i==1?' mid':''}" data-id="${ea(p.id)}" onclick="plSel(this.dataset.id)">`+
    `<div class="plan-top">${m.b?`<span class="plan-badge">${m.b}</span>`:'<span></span>'}<span class="plan-ico">${PL_ICO[m.ico]||PL_ICO.star}</span></div>`+
    `<div class="plan-main"><span class="plan-name"><b>${esc(p.n)}</b>${n1?`<small>${n1}</small>`:''}</span>`+
    `<span class="plan-price"><b>${esc(p.pr)}</b>${n2?`<small>${n2}</small>`:''}</span></div>`+
@@ -2620,170 +2620,185 @@ async function showPlans(){
   `<button class="plans-back" onclick="plansBack()" aria-label="رجوع">${plChev}</button>`+
   `<div class="plans-hero"><img class="plans-art" src="img/plans-hero.png?v=2" alt="" width="208" height="198"><h1>الباقات والأسعار</h1><p>اختار الباقة المناسبة لك واستمتع بكل الميزات</p></div>`+
   `<div class="plans-list">${cards||'<p class="note">لا توجد باقات حاليا</p>'}</div>`+
+  `<button class="btn" id="plNext" onclick="pick(window.__selPlan)" style="margin-top:12px;opacity:.5" disabled>تالي</button>`+
   `<button class="plans-backbtn" onclick="plansBack()">رجوع</button>`+
  `</div>`);
  const g=$('#gate');if(g)g.classList.add('panel');
+ window.__selPlan=SUB&&SUB.plan?SUB.plan:null;
+ if(window.__selPlan)plSel(window.__selPlan);
 }
 function plansBack(){const g=$('#gate');if(g)g.classList.remove('panel');gate()}
 
-function pick(id){PAY.plan=id;PAY.step=2;payRender()}
-
-/* ===== تدفق الدفع: الشهور → المحفظة → التحويل → تم الاستلام ===== */
-var PAY={step:1,plan:null,method:null,shot:"",phone:"",uname:"",last:null};
-var PAY_M=[
- {id:"vf",name:"فودافون كاش",num:"0101 234 5678",meta:"تحويل على محفظة فودافون",cls:"vf",badge:"VF"},
- {id:"or",name:"أورنج كاش",num:"0111 234 5678",meta:"تحويل على محفظة أورنج",cls:"or",badge:"OR"}
-];
-function payM(id){for(var i=0;i<PAY_M.length;i++)if(PAY_M[i].id===id)return PAY_M[i];return null}
-function payPlan(id){var l=plans();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
-function payKey(){return 'forma_pay_'+DID}
-function payOrders(){try{return LS.g(payKey(),[])||[]}catch(e){return []}}
-function paySaveList(o){try{LS.s(payKey(),o)}catch(e){}}
-function payStart(){PAY={step:1,plan:null,method:null,shot:"",phone:"",uname:"",last:null};payRender()}
-function payBack(){if(PAY.step>1&&PAY.step<4){PAY.step--;payRender()}else{gate()}}
-function payChip(st){
-  if(st==="ok")return '<span class="chip" style="border-color:#22c55e66;color:#4ade80;background:#22c55e14">✓ اتوافق</span>';
-  if(st==="no")return '<span class="chip" style="border-color:#e11d2e66;color:#ff8b96;background:#e11d2e14">✕ اترفض</span>';
-  return '<span class="chip" style="border-color:#ffd16666;color:#ffd166;background:#ffd16614">⏳ منتظر</span>';
+let SUB={plan:null,step:1,name:'',phone:'',method:'vf',from:'',uname:''};
+const PAY_W=[{k:'vf',c:'VF',n:'فودافون كاش',num:''},{k:'or',c:'OR',n:'أورنج كاش',num:''}];
+function plSel(id){
+  window.__selPlan=id;
+  [].forEach.call(document.querySelectorAll('.plan-card'),function(c){
+    if(c.dataset.id===id){c.style.outline='2px solid rgba(255,255,255,.9)';c.style.outlineOffset='2px'}
+    else{c.style.outline='';c.style.outlineOffset=''}
+  });
+  var b=$('#plNext');if(b){b.disabled=false;b.style.opacity='1'}
 }
-function payRender(){
-  var g=$('#gate'); if(!g)return;
-  g.className=''; g.style.display='flex';
-  var st=PAY.step, h='';
-  if(st===1){
-    plansLoad().then(function(){if(PAY.step===1)payRender()});
-    var l=plans(), base=plNum(l[0]&&l[0].pr);
-    h='<div class="card"><h2>اختار الشهور</h2><p class="note">اشتراك فورمة بيفتحلك الموقع كله.</p>';
-    for(var i=0;i<l.length;i++){
-      var p=l[i],m=PLANS_META[i]||{b:'',n1:'',n2:'',ico:'star',m:1};
-      var n1=m.n1,n2=m.n2;
-      if(!n1&&!n2){var sv=Math.round(base*m.m-plNum(p.pr));if(sv>0){n1='وفر '+sv+' جنيه';n2=n1}}
-      h+='<button class="plan-card'+(i==1?' mid':'')+(PAY.plan===p.id?' sel':'')+'" data-payplan="'+ea(p.id)+'">'
-        +'<div class="plan-top">'+(m.b?'<span class="plan-badge">'+m.b+'</span>':'<span></span>')+'<span class="plan-ico">'+(PL_ICO[m.ico]||PL_ICO.star)+'</span></div>'
-        +'<div class="plan-main"><span class="plan-name"><b>'+esc(p.n)+'</b>'+(n1?'<small>'+n1+'</small>':'')+'</span>'
-        +'<span class="plan-price"><b>'+esc(p.pr)+'</b>'+(n2?'<small>'+n2+'</small>':'')+'</span></div></button>';
-    }
-    h+='</div><button class="btn s" onclick="gate()">رجوع</button>';
-    g.innerHTML=h;
-  }
-  if(st===2){
-    var pl=payPlan(PAY.plan)||{n:'',pr:''};
-    h='<div class="card"><h2>اختار طريقة الدفع</h2><p class="note">'+esc(pl.n)+' — '+esc(pl.pr)+'</p>';
-    for(var j=0;j<PAY_M.length;j++){
-      var m=PAY_M[j];
-      h+='<button class="btn s" data-paymeth="'+m.id+'" style="width:100%;justify-content:space-between;margin:0 0 10px">'
-        +'<span style="display:flex;align-items:center;gap:10px"><b style="font-size:13px;opacity:.75">'+m.badge+'</b><span>'+m.name+'</span></span>'
-        +'<span style="font-size:11px;opacity:.6">'+m.meta+'</span></button>';
-    }
-    h+='</div><div style="display:flex;gap:10px"><button class="btn s" style="flex:0 0 64px" onclick="payBack()">‹</button></div>';
-    g.innerHTML=h;
-  }
-  if(st===3){
-    var pl=payPlan(PAY.plan)||{n:'',pr:''}, m=payM(PAY.method)||PAY_M[0];
-    var okPhone=/^01[0-9]{9}$/.test(String(PAY.phone||'').replace(/\s/g,''));
-    var okName=String(PAY.uname||'').trim().length>=2;
-    var ready=!!PAY.shot&&okPhone&&okName;
-    h='<div class="card"><h2>حوّل المبلغ</h2><p class="note">حوّل على رقم '+m.name+' اللي تحت، وبعدها كمّل بياناتك وارفع صورة التحويل.</p>'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px"><span class="note" style="margin:0">'+esc(pl.n)+'</span><b style="font-size:17px">'+esc(pl.pr)+'</b></div>'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0d0d0f;border:1px dashed #3a3a3f;border-radius:14px;padding:12px 14px">'
-      +'<b dir="ltr" style="font-size:18px;letter-spacing:.05em">'+m.num+'</b>'
-      +'<button class="btn s" id="paycopy" style="margin:0;width:auto;padding:0 14px">نسخ</button></div>'
-      +'<p class="note" style="text-align:right;margin:14px 0 6px">١) افتح '+m.name+' واختار «تحويل».<br>٢) حوّل '+esc(pl.pr)+' على الرقم اللي فوق.<br>٣) خد سكرين شوت للتحويل وارفعه تحت.</p></div>'
-      +'<div class="card"><h2>بياناتك</h2>'
-      +'<label>الرقم اللي حوّلت منه</label><input id="payphone" dir="ltr" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" value="'+(PAY.phone||'')+'">'
-      +'<label>الاسم اللي عايزه للاشتراك</label><input id="payname" placeholder="اكتب الاسم اللي هيدخل بيه" value="'+ea(PAY.uname||'')+'">'
-      +'<label>صورة التحويل</label>'
-      +'<label class="btn s" style="width:100%;margin:0 0 6px;cursor:pointer;justify-content:center">'
-      +(PAY.shot?'<img src="'+PAY.shot+'" alt="" style="max-height:120px;border-radius:10px">':'📷 ارفع صورة التحويل')
-      +'<input type="file" id="payshot" accept="image/*" style="display:none"></label></div>'
-      +'<div style="display:flex;gap:10px"><button class="btn s" style="flex:0 0 64px;margin:0" onclick="payBack()">‹</button>'
-      +'<button class="btn" id="paysend" style="margin:0"'+(ready?'':' disabled')+'>إرسال الطلب</button></div>';
-    g.innerHTML=h;
-  }
-  if(st===4){
-    var o=PAY.last||{}, pl=payPlan(o.plan)||{n:'',pr:''}, m=payM(o.method)||PAY_M[0];
-    h='<div class="card" style="text-align:center"><div style="font-size:44px">✓</div><h2>تم استلام طلبك</h2>'
-      +'<p class="note">هنراجع التحويل ونفعّل اشتراكك. هتلاقي التفعيل على نفس الجهاز.</p>'
-      +'<p class="note" dir="ltr">#'+esc(o.id||'')+'</p><div style="margin:10px 0">'+payChip(o.status||'pending')+'</div>'
-      +'<div style="text-align:right;margin-top:12px">'
-      +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>الشهور</span><b>'+esc(pl.n)+'</b></div>'
-      +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>المبلغ</span><b>'+esc(pl.pr)+'</b></div>'
-      +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>الدفع</span><b>'+m.name+'</b></div>'
-      +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>من رقم</span><b dir="ltr">'+esc(o.phone||'')+'</b></div>'
-      +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>اسم الاشتراك</span><b>'+esc(o.uname||'')+'</b></div>'
-      +'</div></div>'
-      +'<button class="btn" onclick="PAY.step=5;payRender()">📋 طلباتي القديمة</button>'
-      +'<button class="btn s" onclick="gate()">رجوع لتسجيل الدخول</button>';
-    g.innerHTML=h;
-  }
-  if(st===5){
-    var list=payOrders().slice().reverse();
-    h='<div class="card"><h2>طلباتي القديمة</h2><p class="note">الطلبات محفوظة على الجهاز ده (كود '+DIDF+').</p>';
-    if(!list.length)h+='<p class="note">مفيش طلبات على الجهاز ده لسه.</p>';
-    for(var k=0;k<list.length;k++){
-      var o=list[k], pl=payPlan(o.plan)||{n:'',pr:''}, m=payM(o.method)||PAY_M[0];
-      h+='<div style="border:1px solid #2a2a2e;border-radius:14px;padding:12px;margin:12px 0">'
-        +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b dir="ltr" style="font-size:12px">#'+esc(o.id)+'</b>'+payChip(o.status)+'</div>'
-        +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>الشهور</span><b>'+esc(pl.n)+' — '+esc(pl.pr)+'</b></div>'
-        +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>الدفع</span><b>'+m.name+'</b></div>'
-        +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>من رقم</span><b dir="ltr">'+esc(o.phone||'')+'</b></div>'
-        +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>اسم الاشتراك</span><b>'+esc(o.uname||'')+'</b></div>'
-        +'<div class="note" style="display:flex;justify-content:space-between;margin:6px 0"><span>التاريخ</span><b>'+new Date(o.ts).toLocaleDateString(LG=='en'?'en-US':'ar-EG')+'</b></div>'
-        +(o.shot?'<img src="'+o.shot+'" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;margin-top:8px">':'')
-        +'</div>';
-    }
-    h+='</div><button class="btn" onclick="payStart()">طلب جديد</button><button class="btn s" onclick="gate()">رجوع لتسجيل الدخول</button>';
-    g.innerHTML=h;
-  }
-  payWire();
+function pick(id){
+  let pend=null;try{pend=JSON.parse(localStorage.getItem('forma_req')||'null')}catch(e){}
+  if(pend&&pend.id&&pend.st==='pend'){subWait(pend.id);return}
+  SUB={plan:id,step:2,name:'',phone:'',method:'vf',from:'',uname:''};
+  const un=String((($('#gu')||{}).value)||'').trim().toLowerCase();
+  if(un)SUB.uname=un;
+  subForm();
 }
-function payWire(){
-  var g=$('#gate'); if(!g)return;
-  g.querySelectorAll('[data-payplan]').forEach(function(b){b.onclick=function(){PAY.plan=b.getAttribute('data-payplan');PAY.step=2;payRender()}});
-  g.querySelectorAll('[data-paymeth]').forEach(function(b){b.onclick=function(){PAY.method=b.getAttribute('data-paymeth');PAY.step=3;payRender()}});
-  var cp=$('#paycopy');
-  if(cp)cp.onclick=function(){var m=payM(PAY.method)||PAY_M[0];try{navigator.clipboard.writeText(m.num.replace(/\s/g,''))}catch(e){}
-    cp.textContent='تم النسخ ✓';setTimeout(function(){cp.textContent='نسخ'},1600)};
-  var ph=$('#payphone');
-  if(ph)ph.oninput=function(){PAY.phone=this.value.replace(/[^0-9]/g,'').slice(0,11);this.value=PAY.phone;payReady()};
-  var nm=$('#payname');
-  if(nm)nm.oninput=function(){PAY.uname=this.value;payReady()};
-  var fi=$('#payshot');
-  if(fi)fi.onchange=function(){
-    var f=fi.files&&fi.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){
-      var img=new Image();
-      img.onload=function(){
-        var mx=600,sc=Math.min(1,mx/(img.width||mx));
-        var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-        try{c.getContext('2d').drawImage(img,0,0,c.width,c.height);PAY.shot=c.toDataURL('image/jpeg',0.6)}catch(e){PAY.shot=r.result}
-        payRender();
-      };
-      img.onerror=function(){PAY.shot=r.result;payRender()};
-      img.src=r.result;
+function planInfo(id){const l=plans();let i=0;for(let k=0;k<l.length;k++)if(String(l[k].id)===String(id)){i=k;break}const p=l[i]||l[0]||{id:'p1',n:'شهر',pr:'100 جنيه'};const m=(PLANS_META[i]&&PLANS_META[i].m)||1;return {p:p,m:m}}
+function subHead(txt,sub){
+  return '<h2 style="text-align:center">'+txt+'</h2>'+(sub?'<p class=note style="text-align:center">'+sub+'</p>':'');
+}
+function subForm(){
+  const pi=planInfo(SUB.plan),p=pi.p;
+  if(SUB.step===2){
+    G('<div class=card style="max-width:460px;margin:auto">'
+      +subHead('بياناتك',esc(p.n)+' — '+esc(p.pr))
+      +'<label>الاسم</label><input id=srN autocomplete=name placeholder="اسمك" value="'+ea(SUB.name)+'" oninput="SUB.name=this.value">'
+      +'<label>رقم الموبايل (واتس)</label><input id=srP dir=ltr inputmode=tel autocomplete=tel placeholder="01xxxxxxxxx" value="'+ea(SUB.phone)+'" oninput="SUB.phone=this.value">'
+      +'<p class=lgmsg id=srMsg></p>'
+      +'<button class=btn onclick=subNext2()>تالي</button>'
+      +'<button class="btn s" onclick=subBack() style="margin-top:8px">رجوع</button></div>');
+    return
+  }
+  const w=PAY_W.filter(function(x){return x.k===SUB.method})[0]||PAY_W[0];
+  const wb=PAY_W.map(function(x){
+    return '<button class="chip" data-w="'+x.k+'" onclick="subWallet(this.dataset.w)" style="margin:0 0 8px;display:block;width:100%;text-align:right;padding:12px 14px;font-size:14px;'
+      +(x.k===SUB.method?'border-color:rgba(255,255,255,.85);color:#fff;background:rgba(255,255,255,.08)':'')+'">'
+      +'<b>'+x.c+'</b> — '+x.n+'</button>'}).join('');
+  G('<div class=card style="max-width:460px;margin:auto">'
+    +subHead('الدفع',esc(p.n)+' — '+esc(p.pr))
+    +'<p class=note style="margin:0 0 8px">اختار طريقة الدفع:</p>'+wb
+    +'<div style="border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:12px;margin:10px 0;text-align:center">'
+    +'<div class=note style="margin:0 0 6px">حوّل <b>'+esc(p.pr)+'</b> على رقم '+w.n+'</div>'
+    +'<div dir=ltr style="font-size:19px;font-weight:800;letter-spacing:1px;user-select:all">'+esc(w.num||'—')+'</div>'
+    +'<button class=chip style="margin-top:8px" onclick="cp(\''+ea(w.num)+'\')">📋 نسخ الرقم</button></div>'
+    +'<p class=note style="margin:0 0 8px">من المحفظة: حوّل المبلغ على الرقم اللي فوق، وبعدها صوّر التحويل وارفعه هنا.</p>'
+    +'<label>الرقم اللي حوّلت منه</label><input id=srFrom dir=ltr inputmode=tel placeholder="01xxxxxxxxx" value="'+ea(SUB.from)+'" oninput="SUB.from=this.value">'
+    +'<label>اسم المستخدم اللي هتدخل بيه</label><input id=srU dir=ltr autocapitalize=off autocomplete=username placeholder="username" value="'+ea(SUB.uname)+'" oninput="SUB.uname=this.value">'
+    +'<label>صورة التحويل</label>'
+    +'<div style="position:relative;border:1.5px dashed rgba(255,255,255,.5);border-radius:16px;padding:16px 12px;text-align:center;margin:6px 0 10px;background:rgba(255,255,255,.03)">'
+    +'<div style="font-size:26px;line-height:1">📷</div>'
+    +'<div style="font-weight:800;margin-top:6px;font-size:14px">ارفع صورة التحويل</div>'
+    +'<div class=note style="margin:4px 0 0">اضغط هنا واختار صورة من معرضك</div>'
+    +'<input id=srF type=file accept="image/*" onchange="subPick(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">'
+    +'</div>'
+    +'<div id=srPrev style="text-align:center;margin:6px 0"></div>'
+    +'<p class=note style="text-align:center">كود جهازك: <b dir=ltr style="user-select:all">'+DIDF+'</b></p>'
+    +'<p class=lgmsg id=srMsg></p>'
+    +'<button class=btn onclick="subSend(\''+ea(p.id)+'\')">إرسال الطلب</button>'
+    +'<button class="btn s" onclick=subBack() style="margin-top:8px">رجوع</button></div>');
+}
+function subWallet(k){SUB.method=k;SUB.step=3;subForm()}
+function subBack(){if(SUB.step>2){SUB.step=2;subForm()}else{showPlans()}}
+function subNext2(){
+  const msg=$('#srMsg');
+  SUB.name=String((($('#srN')||{}).value)||'').trim();
+  SUB.phone=String((($('#srP')||{}).value)||'').trim();
+  if(SUB.name.length<2){if(msg)msg.textContent='اكتب اسمك الأول';return}
+  if(!/^[0-9+\- ]{8,}$/.test(SUB.phone)){if(msg)msg.textContent='اكتب رقم موبايل صح';return}
+  SUB.step=3;subForm();
+}
+async function subSend(id){
+  const pi=planInfo(id),p=pi.p,m=pi.m;
+  const nm=SUB.name,ph=SUB.phone,fr=String((($('#srFrom')||{}).value)||SUB.from||'').trim();
+  const un=String((($('#srU')||{}).value)||SUB.uname||'').trim().toLowerCase();
+  SUB.uname=un;SUB.from=fr;
+  const msg=$('#srMsg');
+  if(!nm){if(msg)msg.textContent='اكتب اسمك الأول';return}
+  if(!/^[0-9+\- ]{8,}$/.test(ph)){if(msg)msg.textContent='اكتب رقم موبايل صح';return}
+  if(!/^[0-9+\- ]{8,}$/.test(fr)){if(msg)msg.textContent='اكتب الرقم اللي حوّلت منه';return}
+  if(!/^[a-z0-9._-]{2,40}$/.test(un)){if(msg)msg.textContent='اكتب اسم مستخدم بالإنجليزي (حروف وأرقام)';return}
+  const fi=$('#srF');
+  if(!fi||!fi.files||!fi.files[0]){if(msg)msg.textContent='ارفع صورة التحويل الأول';return}
+  if(msg)msg.textContent='بنجهز صورة التحويل...';
+  const shot=await subShot(fi.files[0]);
+  if(!shot){if(msg)msg.textContent='الصورة كبيرة أوي — جرب صورة تانية';return}
+  if(msg)msg.textContent='بنبعت الطلب...';
+  try{
+    const w=PAY_W.filter(function(x){return x.k===SUB.method})[0]||PAY_W[0];
+    const r=await fetch(APIW+'/subreq',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:nm,phone:ph,plan:p.n,months:m,price:p.pr,note:'حوّل من '+fr+' على '+w.n+' '+w.num,u:un,d:DIDF,shot:shot})});
+    const j=await r.json();
+    if(j&&j.ok){try{localStorage.setItem('forma_req',JSON.stringify({id:j.id,st:'pend',plan:p.n,pr:p.pr}))}catch(e){}subWait(j.id);return}
+    if(j&&j.e==='shot_big'){if(msg)msg.textContent='الصورة كبيرة أوي — جرب صورة تانية';return}
+    if(j&&j.e==='rate'){if(msg)msg.textContent='جربت كتير، استنى شوية وجرب تاني';return}
+    if(msg)msg.textContent='مش عارفين نبعت الطلب دلوقتي، جرب تاني';
+  }catch(e){if(msg)msg.textContent='مفيش اتصال بالسيرفر، جرب تاني'}
+}
+function subPick(inp){
+  const box=$('#srPrev');if(!box)return;
+  const f=inp&&inp.files&&inp.files[0];
+  if(!f){box.innerHTML='';return}
+  try{const u=URL.createObjectURL(f);
+    box.innerHTML='<div style="display:inline-block;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04)">'
+      +'<img src="'+u+'" style="display:block;max-width:170px;max-height:170px;border-radius:12px">'
+      +'<div class=note style="margin:6px 0 0">✓ الصورة جاهزة — اضغط على الكارت لتغييرها</div></div>'}catch(e){box.innerHTML=''}
+}
+function subShot(file){
+  return new Promise(function(res){
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=function(){
+      try{
+        const max=1100;let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max}
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        let q=0.82,d='';
+        for(let i=0;i<7;i++){d=c.toDataURL('image/jpeg',q);if(d.length*0.75<=285000)break;q-=0.12;if(q<0.34)q=0.34}
+        try{URL.revokeObjectURL(url)}catch(e){}
+        if(d.length*0.75>305000){res('');return}
+        res(d);
+      }catch(e){res('')}
     };
-    r.readAsDataURL(f);
-  };
-  var sb=$('#paysend');
-  if(sb)sb.onclick=function(){
-    sb.disabled=true;sb.textContent='بيتبعت…';
-    var o={id:'FM-'+Math.floor(1000+Math.random()*9000),plan:PAY.plan,method:PAY.method,phone:PAY.phone,uname:String(PAY.uname||'').trim(),
-      shot:PAY.shot,ts:Date.now(),status:'pending',did:DID};
-    var list=payOrders();list.push(o);paySaveList(list);
-    try{
-      fetch(APIW+'/pay/order',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({id:o.id,plan:o.plan,method:o.method,phone:o.phone,name:o.uname,did:DID,ts:o.ts})}).catch(function(){});
-    }catch(e){}
-    PAY.last=o;PAY.step=4;payRender();window.scrollTo(0,0);
-  };
+    img.onerror=function(){try{URL.revokeObjectURL(url)}catch(e){}res('')};
+    img.src=url;
+  });
 }
-function payReady(){
-  var okPhone=/^01[0-9]{9}$/.test(String(PAY.phone||'').replace(/\s/g,''));
-  var okName=String(PAY.uname||'').trim().length>=2;
-  var b=$('#paysend'); if(b)b.disabled=!(PAY.shot&&okPhone&&okName);
+function subWait(id){
+  G('<div class=card style="max-width:460px;margin:auto;text-align:center">'+
+  '<div style="font-size:44px">⏳</div><h2>طلبك تحت المراجعة</h2>'+
+  '<p class=note>رقم الطلب: <b dir=ltr style="user-select:all">'+esc(id)+'</b></p>'+
+  '<p class=note>هنراجعه ونفعّله، والكود هيظهر هنا أول ما يتوافق.</p>'+
+  '<p class=lgmsg id=srMsg>بنسأل على الحالة...</p>'+
+  '<button class="btn s" onclick="subCheck(\''+ea(id)+'\')">تحديث الحالة</button>'+
+  '<button class="btn s" onclick=gate() style="margin-top:8px">رجوع لتسجيل الدخول</button></div>');
+  clearInterval(window.__srT);window.__srT=setInterval(function(){subCheck(id,1)},15000);setTimeout(function(){subCheck(id,1)},800)
 }
-
+async function subCheck(id,quiet){
+  const msg=$('#srMsg');
+  try{
+    const r=await fetch(APIW+'/subreq/status?id='+encodeURIComponent(id),{cache:'no-store'});
+    const j=await r.json();
+    if(!j||!j.ok)return;
+    if(j.status==='ok'){
+      clearInterval(window.__srT);
+      try{localStorage.setItem('forma_req',JSON.stringify({id:id,st:'ok',code:j.code||''}))}catch(e){}
+      if(!$('#srMsg'))return;
+      G('<div class=card style="max-width:460px;margin:auto;text-align:center">'+
+      '<div style="font-size:44px">✅</div><h2>تم تفعيل اشتراكك</h2>'+
+      '<p class=note>ده كود الدخول بتاعك — اكتبه مكان الباسورد:</p>'+
+      '<p dir=ltr style="font-size:19px;font-weight:800;letter-spacing:1px;user-select:all;background:#050506;border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:12px">'+esc(j.code||'')+'</p>'+
+      '<button class=chip onclick="cp(\''+ea(j.code||'')+'\')">📋 نسخ الكود</button>'+
+      '<button class=btn onclick=gate() style="margin-top:10px">دخول للموقع</button></div>');
+      return
+    }
+    if(j.status==='no'){
+      clearInterval(window.__srT);
+      try{localStorage.removeItem('forma_req')}catch(e){}
+      if(!$('#srMsg'))return;
+      G('<div class=card style="max-width:460px;margin:auto;text-align:center">'+
+      '<div style="font-size:44px">❌</div><h2>الطلب اترفض</h2>'+
+      '<p class=note>لو في حاجة ناقصة كلم المطور أو ابعت طلب تاني.</p>'+
+      '<button class=btn onclick=showPlans()>ابعت طلب تاني</button>'+
+      '<button class="btn s" onclick=support() style="margin-top:8px">كلم المطور</button></div>');
+      return
+    }
+    if(msg&&!quiet)msg.textContent='لسه تحت المراجعة، جرب تاني بعد شوية';
+  }catch(e){if(msg&&!quiet)msg.textContent='مفيش اتصال بالسيرفر'}
+}
 function deletedLogin(un){
   const u=String(un||'').trim().toLowerCase();
   try{if(window.FORMA_SUBS&&FORMA_SUBS.markDeleted)FORMA_SUBS.markDeleted(u)}catch(e){}
@@ -2801,7 +2816,7 @@ function expired(un){
   try{const r=u?LS.g('forma_sub_'+u,null):null;e=r?recEnd(r):null}catch(x){}
   AUTH=null;saveAuth();
   const _sp=$('#sp');if(_sp){_sp.style.display='none';_sp.classList.add('out')}
-  G(`<div class=card style="text-align:center"><div style="font-size:54px">⏰</div><h2>اشتراكك خلص</h2><p>مدة اشتراكك خلصت${e?': '+new Date(e).toLocaleDateString(LG=='en'?'en-US':'ar-EG'):''}.</p><p class=note>جدد الاشتراك وهترجع تكمل من مكانك، وبياناتك كلها زي ما هي.</p><button class=btn onclick=payStart()>💳 تجديد الاشتراك</button><button class="btn s" onclick=support()>📨 كلم المطور</button><button class="btn s" onclick=gate()>رجوع لتسجيل الدخول</button></div>`)}
+  G(`<div class=card style="text-align:center"><div style="font-size:54px">⏰</div><h2>اشتراكك خلص</h2><p>مدة اشتراكك خلصت${e?': '+new Date(e).toLocaleDateString(LG=='en'?'en-US':'ar-EG'):''}.</p><p class=note>جدد الاشتراك وهترجع تكمل من مكانك، وبياناتك كلها زي ما هي.</p><button class=btn onclick=showPlans()>💳 تجديد الاشتراك</button><button class="btn s" onclick=support()>📨 كلم المطور</button><button class="btn s" onclick=gate()>رجوع لتسجيل الدخول</button></div>`)}
 
 /* المطور */
 let LOGIN_ON=false,SITE_OFF=false;
