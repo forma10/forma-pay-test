@@ -2630,7 +2630,7 @@ async function showPlans(){
 function plansBack(){const g=$('#gate');if(g)g.classList.remove('panel');gate()}
 
 let SUB={plan:null,step:1,name:'',phone:'',method:'vf',from:'',uname:''};
-const PAY_W=[{k:'vf',c:'VF',n:'فودافون كاش',num:'01012345678'},{k:'or',c:'OR',n:'أورنج كاش',num:'01112345678'}];
+const PAY_W=[{k:'vf',c:'VF',n:'فودافون كاش',num:''},{k:'or',c:'OR',n:'أورنج كاش',num:''}];
 function plSel(id){
   window.__selPlan=id;
   [].forEach.call(document.querySelectorAll('.plan-card'),function(c){
@@ -2673,12 +2673,18 @@ function subForm(){
     +'<p class=note style="margin:0 0 8px">اختار طريقة الدفع:</p>'+wb
     +'<div style="border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:12px;margin:10px 0;text-align:center">'
     +'<div class=note style="margin:0 0 6px">حوّل <b>'+esc(p.pr)+'</b> على رقم '+w.n+'</div>'
-    +'<div dir=ltr style="font-size:19px;font-weight:800;letter-spacing:1px;user-select:all">'+esc(w.num)+'</div>'
+    +'<div dir=ltr style="font-size:19px;font-weight:800;letter-spacing:1px;user-select:all">'+esc(w.num||'—')+'</div>'
     +'<button class=chip style="margin-top:8px" onclick="cp(\''+ea(w.num)+'\')">📋 نسخ الرقم</button></div>'
     +'<p class=note style="margin:0 0 8px">من المحفظة: حوّل المبلغ على الرقم اللي فوق، وبعدها صوّر التحويل وارفعه هنا.</p>'
     +'<label>الرقم اللي حوّلت منه</label><input id=srFrom dir=ltr inputmode=tel placeholder="01xxxxxxxxx" value="'+ea(SUB.from)+'" oninput="SUB.from=this.value">'
     +'<label>اسم المستخدم اللي هتدخل بيه</label><input id=srU dir=ltr autocapitalize=off autocomplete=username placeholder="username" value="'+ea(SUB.uname)+'" oninput="SUB.uname=this.value">'
-    +'<label>صورة التحويل</label><input id=srF type=file accept="image/*" onchange="subPick(this)">'
+    +'<label>صورة التحويل</label>'
+    +'<div style="position:relative;border:1.5px dashed rgba(255,255,255,.5);border-radius:16px;padding:16px 12px;text-align:center;margin:6px 0 10px;background:rgba(255,255,255,.03)">'
+    +'<div style="font-size:26px;line-height:1">📷</div>'
+    +'<div style="font-weight:800;margin-top:6px;font-size:14px">ارفع صورة التحويل</div>'
+    +'<div class=note style="margin:4px 0 0">اضغط هنا واختار صورة من معرضك</div>'
+    +'<input id=srF type=file accept="image/*" onchange="subPick(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">'
+    +'</div>'
     +'<div id=srPrev style="text-align:center;margin:6px 0"></div>'
     +'<p class=note style="text-align:center">كود جهازك: <b dir=ltr style="user-select:all">'+DIDF+'</b></p>'
     +'<p class=lgmsg id=srMsg></p>'
@@ -2725,7 +2731,10 @@ function subPick(inp){
   const box=$('#srPrev');if(!box)return;
   const f=inp&&inp.files&&inp.files[0];
   if(!f){box.innerHTML='';return}
-  try{const u=URL.createObjectURL(f);box.innerHTML='<img src="'+u+'" style="max-width:130px;max-height:130px;border-radius:12px;border:1px solid rgba(255,255,255,.45)">'}catch(e){box.innerHTML=''}
+  try{const u=URL.createObjectURL(f);
+    box.innerHTML='<div style="display:inline-block;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04)">'
+      +'<img src="'+u+'" style="display:block;max-width:170px;max-height:170px;border-radius:12px">'
+      +'<div class=note style="margin:6px 0 0">✓ الصورة جاهزة — اضغط على الكارت لتغييرها</div></div>'}catch(e){box.innerHTML=''}
 }
 function subShot(file){
   return new Promise(function(res){
